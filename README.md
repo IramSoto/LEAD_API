@@ -1,5 +1,7 @@
 # Leads API
 
+Proyecto realizado para una prueba tecnica.
+
 API REST para un mini CRM de leads. Incluye autenticacion con JWT, CRUD de leads, actividades/notas, filtros y un webhook para recibir leads externos.
 
 ## Stack
