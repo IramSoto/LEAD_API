@@ -1,0 +1,509 @@
+{
+  "info": {
+    "_postman_id": "38de25f6-36bd-46e5-a220-265eeb43f757",
+    "name": "Lead API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31974186"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/health",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Iram Alfaro\",\n  \"email\": \"iram@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (pm.response.code === 200 && response.token) {",
+                  "  pm.environment.set(\"token\", response.token);",
+                  "  console.log(\"token guardado correctamente:\", pm.environment.get(\"token\"));",
+                  "} else {",
+                  "  console.log(\"No se encontro token en la respuesta\");",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"iram@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "API",
+      "item": [
+        {
+          "name": "Filters Lead",
+          "item": [
+            {
+              "name": "SOURCE",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/leads?source=postman",
+                  "host": [
+                    "http://localhost:3000"
+                  ],
+                  "path": [
+                    "api",
+                    "leads"
+                  ],
+                  "query": [
+                    {
+                      "key": "source",
+                      "value": "postman"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "NEW",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/leads?status=NEW",
+                  "host": [
+                    "http://localhost:3000"
+                  ],
+                  "path": [
+                    "api",
+                    "leads"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "NEW"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "EMAIL",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/leads?email=lead.prueba@example.com",
+                  "host": [
+                    "http://localhost:3000"
+                  ],
+                  "path": [
+                    "api",
+                    "leads"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "lead.prueba@example.com"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DATE",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/leads?from=2026-01-01T00:00:00.000Z&to=2026-12-31T23:59:59.000Z",
+                  "host": [
+                    "http://localhost:3000"
+                  ],
+                  "path": [
+                    "api",
+                    "leads"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-12-31T23:59:59.000Z"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "New Lead",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carlos Ramirez\",\n  \"email\": \"carlos@example.com\",\n  \"phone\": \"5555-1234\",\n  \"company\": \"Acme Inc\",\n  \"source\": \"website\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/leads",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "leads"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllLeads",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/leads",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "leads"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE Lead",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carlos Ramirez Actualizado\",\n  \"email\": \"carlos.actualizado@example.com\",\n  \"phone\": \"5555-9999\",\n  \"company\": \"Acme Updated\",\n  \"source\": \"referral\",\n  \"status\": \"CONTACTED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/leads/81bf27e0-cf85-4c78-b1c5-bb1322387ec5",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "leads",
+                "81bf27e0-cf85-4c78-b1c5-bb1322387ec5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Status Update lead",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"QUALIFIED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/leads/81bf27e0-cf85-4c78-b1c5-bb1322387ec5/status",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "leads",
+                "81bf27e0-cf85-4c78-b1c5-bb1322387ec5",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NEW Activity",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"note\",\n  \"content\": \"Se contacto al lead por telefono y pidio mas informacion.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/leads/81bf27e0-cf85-4c78-b1c5-bb1322387ec5/activities",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "leads",
+                "81bf27e0-cf85-4c78-b1c5-bb1322387ec5",
+                "activities"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET LEAD BY ID",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/leads/81bf27e0-cf85-4c78-b1c5-bb1322387ec5",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "leads",
+                "81bf27e0-cf85-4c78-b1c5-bb1322387ec5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GETALL ACTIVITIES BY LEAD ID",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/leads/81bf27e0-cf85-4c78-b1c5-bb1322387ec5/activities",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "leads",
+                "81bf27e0-cf85-4c78-b1c5-bb1322387ec5",
+                "activities"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE LEAD",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/leads/1e5aa011-b842-4442-84c6-118d0452fded",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "leads",
+                "1e5aa011-b842-4442-84c6-118d0452fded"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "item": [
+        {
+          "name": "WEBHOOK",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "Prueba_Lead_Api",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lead desde formulario\",\n  \"email\": \"formulario@example.com\",\n  \"phone\": \"4444-5555\",\n  \"company\": \"Landing Company\",\n  \"source\": \"external-form\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/webhooks/leads",
+              "host": [
+                "http://localhost:3000"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "leads"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
